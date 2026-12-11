@@ -65,3 +65,56 @@ BONUS (facoltativo)
 Scrivi il tuo codice qui sotto.
 """
 
+import numpy as np
+
+a = np.array([4, 8, 15, 16, 23, 42])
+print("shape:", a.shape)
+print("ndim:", a.ndim)
+print("size:", a.size)
+print("dtype:", a.dtype)
+print("somma:", a.sum())
+print("media:", a.mean())
+print("min:", a.min())
+print("max:", a.max())
+print("mediana:", np.median(a))
+print("deviazione standard:", a.std())
+print("argmax:", a.argmax())
+print("np.zeros(4):", np.zeros(4))
+print("np.ones((2, 3)):", np.ones((2, 3)))
+print("np.arange(0, 10, 2):", np.arange(0, 10, 2))
+print("np.linspace(0, 1, 5):", np.linspace(0, 1, 5))
+rng = np.random.default_rng(42)
+x = rng.normal(170, 10, 1000)
+print("media di x:", x.mean())
+print("deviazione standard di x:", x.std())
+
+# --- Slicing: prendere dei pezzi dell'array a ---
+# Le posizioni partono da 0:  valori 4 8 15 16 23 42  -> posizioni 0 1 2 3 4 5
+print("a[0]:", a[0])        # 4            il primo
+print("a[-1]:", a[-1])      # 42           l'ultimo
+print("a[1:4]:", a[1:4])    # [ 8 15 16]   dalla posizione 1 alla 4, la 4 ESCLUSA
+print("a[::2]:", a[::2])    # [ 4 15 23]   uno si' e uno no
+
+# --- Il seed: numeri casuali ripetibili ---
+# Con lo stesso seed (42) il campione x e' SEMPRE lo stesso.
+# Prova a cambiare 42 in 7 nella riga "rng = ..." qui sotto: media e deviazione cambiano.
+# Rimettilo a 42: tornano 169.71 e 9.89.
+rng = np.random.default_rng(42)
+x = rng.normal(170, 10, 1000)
+print("media di x (seed 42):", x.mean())
+print("dev. std. di x (seed 42):", x.std())
+
+# --- assert: il programma controlla da solo i risultati ---
+# Se un assert e' vero non succede niente; se e' falso il programma si ferma con AssertionError.
+assert a.sum() == 108
+assert a.mean() == 18
+assert np.median(a) == 15.5
+assert abs(a.std() - 12.3153) < 1e-3     # i decimali si confrontano con una tolleranza
+assert a.argmax() == 5                   # argmax = POSIZIONE del massimo (non il massimo)
+assert list(a[1:4]) == [8, 15, 16]
+assert list(a[::2]) == [4, 15, 23]
+assert len(np.linspace(0, 1, 5)) == 5 and np.linspace(0, 1, 5)[-1] == 1   # linspace include gli estremi
+assert len(np.arange(0, 10, 2)) == 5 and np.arange(0, 10, 2)[-1] == 8     # arange esclude la fine
+assert 169 < x.mean() < 171
+assert 9 < x.std() < 11
+print("Tutti i controlli superati")

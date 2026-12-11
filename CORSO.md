@@ -112,13 +112,13 @@ Legenda: [x] fatto, [ ] da fare. Il dettaglio di ogni esercizio è nella sezione
 
 - [x] Modulo 0 — completato (4 esercizi)
 - [ ] Modulo 1 — in corso (11 esercizi su 12 fatti; il 12° è pronto da svolgere)
-- [ ] Modulo 2
+- [ ] Modulo 2 — in corso (1 esercizio su 8 fatto)
 - [ ] Modulo 3
 - [ ] Modulo 4
 - [ ] Modulo 5
 - [ ] Modulo 6
 
-**Ultima sessione: 2026-11-25.** **Prossimo passo:** `modulo1/12_riepilogo.py`
+**Ultima sessione: 2026-12-11.** **Prossimo passo:** `modulo2/02_numpy_vettori.py` (operazioni vettoriali, maschere, velocità di NumPy). Resta in sospeso `modulo1/12_riepilogo.py` (registro voti).
 (programma di fine modulo: registro voti con menu, dizionario, funzioni, file JSON, `try/except`).
 
 ## 7. Catalogo degli esercizi
@@ -204,7 +204,7 @@ Librerie da installare quando servono (con .venv attivo):
 
 ### Modulo 2 — Strumenti per i dati (da fare)
 
-- [ ] `modulo2/01_numpy_array.py` — **Primi array.** Creare array con `np.array`, `arange`,
+- [x] `modulo2/01_numpy_array.py` — **Primi array.** Creare array con `np.array`, `arange`,
   `linspace`; `mean`, `std`, `min`, `max`; confronto con le liste. Concetti: array, tipo (`dtype`).
 - [ ] `modulo2/02_numpy_vettori.py` — **Operazioni vettoriali.** Calcolare su tutto un array
   senza cicli (`a * 2`, `a + b`, `a ** 2`); condizioni (`a > 5`) e filtro con maschera.
