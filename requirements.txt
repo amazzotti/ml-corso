@@ -1,1 +1,4 @@
-# Le dipendenze vengono aggiunte man mano che servono nei moduli.
+# Modulo 2
+numpy
+pandas
+matplotlib
